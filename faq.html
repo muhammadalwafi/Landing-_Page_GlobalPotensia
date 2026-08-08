@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Global Potensia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Minimal accordion styles while keeping existing design */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 320ms ease;
+        }
+        .faq-question:focus {
+            outline: 2px solid rgba(59,130,246,0.25);
+            outline-offset: 2px;
+        }
+        .faq-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-slate-700 bg-slate-50 antialiased">
+    <header class="bg-white/90 backdrop-blur-md fixed w-full z-50 top-0 shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="Landing_Page.html" class="flex items-center gap-3">
+                <div class="w-11 h-11 overflow-hidden rounded-xl shadow-lg shadow-blue-200">
+                    <img src="Picture/Global_Potensia-Profilepoto.jpeg" alt="Global Potensia" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg text-primary leading-tight">Global Potensia</h1>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex gap-7 items-center font-medium">
+                <a href="Landing_Page.html#beranda" class="text-slate-600 hover:text-primary transition-colors">Beranda</a>
+                <a href="Landing_Page.html#tentang" class="text-slate-600 hover:text-primary transition-colors">Tentang Kami</a>
+                <a href="Landing_Page.html#layanan" class="text-slate-600 hover:text-primary transition-colors">Keunggulan</a>
+                <a href="Landing_Page.html#faq" class="text-slate-600 hover:text-primary transition-colors">FAQ</a>
+                <a href="Landing_Page.html#kontak" class="bg-primary text-white px-5 py-2.5 rounded-full hover:bg-blue-800 transition-all shadow-md">Hubungi Kami</a>
+            </nav>
+
+            <div class="md:hidden text-2xl text-slate-700">&nbsp;</div>
+        </div>
+    </header>
+
+    <main class="pt-24 container mx-auto px-4">
+        <section class="py-12">
+            <h2 class="text-3xl font-bold mb-4">FAQ — Pertanyaan yang Sering Diajukan</h2>
+            <p class="text-slate-600 mb-6">Berikut beberapa pertanyaan umum tentang layanan kami.</p>
+
+            <div class="space-y-4" id="faq-list">
+                <div class="p-4 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                    <button type="button" class="faq-question w-full text-left flex items-start justify-between gap-4" aria-expanded="false">
+                        <div>
+                            <h3 class="font-semibold">Bagaimana proses perekrutan bekerja?</h3>
+                            <p class="text-slate-500 text-sm">Ringkasan singkat — klik untuk lihat jawaban lengkap.</p>
+                        </div>
+                        <span class="faq-icon text-slate-700">+</span>
+                    </button>
+                    <div class="faq-answer mt-3 text-slate-700">
+                        <p class="mb-0">Proses kami dimulai dengan pengumpulan kualifikasi dan deskripsi pekerjaan dari klien, diikuti oleh sourcing kandidat melalui database internal dan jaringan mitra. Setiap kandidat menjalani screening awal, pengecekan referensi, dan wawancara kompetensi. Setelah itu kami menyaring kandidat menjadi pool teratas dan mengirimkan 3 kandidat terbaik lengkap dengan laporan singkat mengenai kekuatan dan area pengembangan mereka. Seluruh proses biasanya selesai dalam 14 hari kerja tergantung kompleksitas posisi.</p>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                    <button type="button" class="faq-question w-full text-left flex items-start justify-between gap-4" aria-expanded="false">
+                        <div>
+                            <h3 class="font-semibold">Apakah ada garansi?</h3>
+                            <p class="text-slate-500 text-sm">Klik untuk melihat detail garansi kami.</p>
+                        </div>
+                        <span class="faq-icon text-slate-700">+</span>
+                    </button>
+                    <div class="faq-answer mt-3 text-slate-700">
+                        <p class="mb-0">Ya. Kami menyediakan garansi selama 40 hari setelah kandidat mulai bekerja. Jika dalam periode tersebut kandidat mengundurkan diri atau dinyatakan tidak cocok, kami akan mencari pengganti tanpa biaya tambahan sesuai dengan syarat dan ketentuan yang disepakati. Garansi meliputi proses sourcing, screening, dan pengiriman kandidat pengganti dalam rentang waktu yang wajar.</p>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                    <button type="button" class="faq-question w-full text-left flex items-start justify-between gap-4" aria-expanded="false">
+                        <div>
+                            <h3 class="font-semibold">Bagaimana cara menghubungi tim?</h3>
+                            <p class="text-slate-500 text-sm">Informasi kontak dan cara menghubungi kami.</p>
+                        </div>
+                        <span class="faq-icon text-slate-700">+</span>
+                    </button>
+                    <div class="faq-answer mt-3 text-slate-700">
+                        <p class="mb-0">Anda dapat menghubungi tim kami melalui beberapa cara: mengisi formulir di halaman Hubungi Kami, mengirim email ke globalpotensia@gmail.com, atau langsung menelpon nomor yang tercantum di website. Setelah kontak diterima, tim account akan merespons untuk menjadwalkan diskusi kebutuhan, memberikan estimasi waktu, serta langkah selanjutnya untuk memulai proses rekrutmen.</p>
+                    </div>
+                </div>
+            </div>
+
+            <script src="js/faq.js"></script>
+        </section>
+    </main>
+
+    <footer class="py-10 text-center text-sm text-slate-500">
+        &copy; <span id="current-year">2026</span> Global Potensia
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

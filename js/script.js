@@ -4,13 +4,15 @@ const menuButton = document.getElementById('menu-button');
 const mobileMenu = document.getElementById('mobile-menu');
 const navLinks = document.querySelectorAll('.nav-link');
 
+
 if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
 }
 
 function closeMobileMenu() {
     if (mobileMenu) {
-        mobileMenu.classList.add('hidden');
+        searchform.classList.toggle('active');
+        mobileMenu.classList.remove('active');
     }
     if (menuButton) {
         menuButton.setAttribute('aria-expanded', 'false');
@@ -44,7 +46,11 @@ document.addEventListener('click', (event) => {
     const clickedInsideMenu = mobileMenu.contains(event.target);
     const clickedButton = menuButton.contains(event.target);
 
-    if (!clickedInsideMenu && !clickedButton && !mobileMenu.classList.contains('hidden')) {
+    if (
+        !clickedInsideMenu &&
+        !clickedButton &&
+        !mobileMenu.classList.contains('hidden')
+    ) {
         closeMobileMenu();
     }
 });
