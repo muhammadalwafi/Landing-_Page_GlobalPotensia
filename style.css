@@ -350,9 +350,8 @@ img {
 .gradient-text {
     background: linear-gradient(
         90deg,
-        #60a5fa,
-        #22d3ee,
-        #facc15
+        #22d3ee, 
+        #60a5fa
     );
 
     -webkit-background-clip: text;
