@@ -1,35 +1,54 @@
+/* =========================================================
+   GLOBAL DESIGN SYSTEM
+========================================================= */
+
 :root {
-    --primary: #1d4ed8;
+    --primary: #2563eb;
+    --primary-dark: #1e3a8a;
+    --primary-light: #60a5fa;
+
     --secondary: #facc15;
+    --secondary-dark: #eab308;
+
+    --cyan: #06b6d4;
+    --cyan-light: #67e8f9;
+
+    --success: #10b981;
+    --purple: #8b5cf6;
+    --rose: #f43f5e;
+
+    --dark: #0f172a;
+    --dark-2: #172554;
+
     --text: #0f172a;
     --muted: #64748b;
-    
+
+    --background: #f8fafc;
+    --white: #ffffff;
+
+    --border: rgba(148, 163, 184, 0.22);
+
+    --shadow-sm:
+        0 4px 15px rgba(15, 23, 42, 0.06);
+
+    --shadow-md:
+        0 12px 35px rgba(15, 23, 42, 0.10);
+
+    --shadow-lg:
+        0 25px 60px rgba(15, 23, 42, 0.16);
+
+    --transition: 0.3s ease;
 }
+
+
+/* =========================================================
+   RESET
+========================================================= */
 
 * {
     box-sizing: border-box;
-}
-
-::selection {
-    background: rgba(29, 78, 216, 0.2);
-    color: var(--text);
-}
-
-::-webkit-scrollbar {
-    width: 10px;
-}
-
-::-webkit-scrollbar-track {
-    background: #f1f5f9;
-}
-
-::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #93c5fd, #60a5fa);
-    border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, #60a5fa, #3b82f6);
+    margin: 0;
+    padding: 0;
 }
 
 html {
@@ -37,22 +56,148 @@ html {
 }
 
 body {
+    background: var(--background);
+    color: var(--text);
     line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
 }
+
+
+/* =========================================================
+   SELECTION
+========================================================= */
+
+::selection {
+    background: rgba(255, 255, 255, 0.15);
+    color: inherit;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #e2e8f0;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        var(--primary-light),
+        var(--primary)
+    );
+
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+        180deg,
+        var(--cyan),
+        var(--primary)
+    );
+}
+
+
+/* =========================================================
+   IMAGES
+========================================================= */
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+#navbar {
+    background: rgba(255, 255, 255, 0.88);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border-bottom: 1px solid rgba(226, 232, 240, 0.65);
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+#navbar.scrolled {
+    background: rgba(255, 255, 255, 0.94);
+
+    box-shadow:
+        0 10px 35px rgba(15, 23, 42, 0.10);
+
+    border-bottom-color: rgba(148, 163, 184, 0.18);
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+#navbar img {
+    transition: transform 0.3s ease;
+}
+
+#navbar a:hover img {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
 
 .nav-link {
     position: relative;
+
+    color: #475569;
+
+    font-weight: 600;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
 }
 
-.nav-link::after {
-    content: '';
+.nav-link:not(.bg-primary)::after {
+    content: "";
+
     position: absolute;
-    left: 0;
-    bottom: -6px;
+
+    left: 50%;
+    bottom: -7px;
+
     width: 0;
     height: 2px;
-    background: var(--primary);
-    transition: width 0.25s ease;
+
+    border-radius: 999px;
+
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--cyan)
+    );
+
+    transform: translateX(-50%);
+
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--primary);
 }
 
 .nav-link:hover::after,
@@ -60,34 +205,695 @@ body {
     width: 100%;
 }
 
-#navbar.scrolled {
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-    background: rgba(255, 255, 255, 0.96);
+
+/* Contact button */
+
+.nav-link.bg-primary {
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-dark)
+    ) !important;
+
+    box-shadow:
+        0 7px 20px rgba(37, 99, 235, 0.25);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
-img {
-    display: block;
+.nav-link.bg-primary:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 28px rgba(37, 99, 235, 0.35);
 }
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+#mobile-menu {
+    background: rgba(255, 255, 255, 0.97);
+
+    backdrop-filter: blur(14px);
+}
+
+#mobile-menu a {
+    transition:
+        background 0.25s ease,
+        padding-left 0.25s ease,
+        color 0.25s ease;
+}
+
+#mobile-menu a:hover {
+    background: #eff6ff;
+    color: var(--primary);
+
+    padding-left: 12px;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    position: relative;
+
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    background-image: url("Picture/BG-Heroes.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+
+/* Main dark-blue overlay */
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            115deg,
+            rgba(15, 23, 42, 0.94) 0%,
+            rgba(30, 64, 175, 0.82) 45%,
+            rgba(6, 182, 212, 0.42) 100%
+        );
+
+    z-index: 0;
+}
+
+
+/* Blue glow */
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+
+    width: 650px;
+    height: 650px;
+
+    right: -250px;
+    top: -250px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(96, 165, 250, 0.40),
+            transparent 70%
+        );
+
+    filter: blur(20px);
+
+    z-index: 0;
+}
+
+
+/* Hero content */
+
+.hero > * {
+    position: relative;
+    z-index: 3;
+}
+
+
+/* =========================================================
+   HERO TITLE
+========================================================= */
+
+.hero-title {
+    color: white;
+
+    letter-spacing: -0.035em;
+
+    text-shadow:
+        0 5px 25px rgba(0, 0, 0, 0.25);
+}
+
+.gradient-text {
+    background: linear-gradient(
+        90deg,
+        #60a5fa,
+        #22d3ee,
+        #facc15
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* =========================================================
+   HERO BADGE
+========================================================= */
+
+.hero .inline-flex {
+    box-shadow:
+        0 8px 25px rgba(15, 23, 42, 0.15);
+
+    backdrop-filter: blur(10px);
+}
+
+
+/* =========================================================
+   HERO IMAGE
+========================================================= */
+
+.hero img {
+    transition:
+        transform 0.5s ease,
+        box-shadow 0.5s ease;
+}
+
+.hero img:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 30px 70px rgba(15, 23, 42, 0.30);
+}
+
+
+/* =========================================================
+   HERO INFO CARDS
+========================================================= */
+
+.hero .grid > div {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.hero .grid > div:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 25px rgba(15, 23, 42, 0.12);
+}
+
+
+/* =========================================================
+   HERO FLOATING CARDS
+========================================================= */
+
+.hero .absolute.bg-white {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.hero .absolute.bg-white:hover {
+    transform: translateY(-5px) scale(1.02);
+
+    box-shadow:
+        0 20px 45px rgba(15, 23, 42, 0.18);
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.hero a.bg-primary {
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-dark)
+    ) !important;
+
+    box-shadow:
+        0 10px 25px rgba(37, 99, 235, 0.35);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.hero a.bg-primary:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 16px 35px rgba(37, 99, 235, 0.45);
+}
+
+.hero a.bg-blue-800 {
+    background: rgba(255, 255, 255, 0.10) !important;
+
+    border-color: rgba(255, 255, 255, 0.30);
+
+    backdrop-filter: blur(10px);
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.hero a.bg-blue-800:hover {
+    background: rgba(255, 255, 255, 0.18) !important;
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   SECTION BACKGROUNDS
+========================================================= */
+
+#tentang,
+#layanan {
+    position: relative;
+
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            rgba(37, 99, 235, 0.07),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(6, 182, 212, 0.06),
+            transparent 30%
+        ),
+        #f8fafc;
+}
+
+
+/* =========================================================
+   SECTION TITLES
+========================================================= */
+
+#tentang h2,
+#layanan h2 {
+    letter-spacing: -0.025em;
+}
+
+#tentang .w-20,
+#layanan .w-20 {
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--cyan)
+    );
+}
+
+
+/* =========================================================
+   ABOUT CARD
+========================================================= */
+
+#tentang .bg-white\/90 {
+    background: rgba(255, 255, 255, 0.88);
+
+    backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+
+    box-shadow:
+        0 15px 40px rgba(15, 23, 42, 0.10);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+#tentang .bg-white\/90:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 25px 55px rgba(15, 23, 42, 0.15);
+}
+
+
+/* =========================================================
+   VISION & MISSION CARDS
+========================================================= */
+
+#tentang .grid.md\:grid-cols-2 > div {
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+#tentang .grid.md\:grid-cols-2 > div:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 20px 45px rgba(15, 23, 42, 0.12);
+}
+
+
+/* Vision */
+
+#tentang .bg-blue-50 {
+    background:
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #dbeafe
+        );
+
+    border-color: rgba(96, 165, 250, 0.25);
+}
+
+
+/* Mission */
+
+#tentang .bg-slate-50 {
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f1f5f9
+        );
+}
+
+
+/* =========================================================
+   WHY CHOOSE US CARDS
+========================================================= */
+
+#layanan .grid > div {
+    position: relative;
+
+    background: rgba(255, 255, 255, 0.90);
+
+    border: 1px solid rgba(226, 232, 240, 0.9);
+
+    box-shadow:
+        0 6px 20px rgba(15, 23, 42, 0.05);
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+#layanan .grid > div::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--cyan)
+    );
+
+    transform: scaleX(0);
+
+    transform-origin: left;
+
+    transition: transform 0.35s ease;
+}
+
+#layanan .grid > div:hover::before {
+    transform: scaleX(1);
+}
+
+#layanan .grid > div:hover {
+    transform: translateY(-7px);
+
+    border-color: rgba(37, 99, 235, 0.20);
+
+    box-shadow:
+        0 20px 45px rgba(15, 23, 42, 0.11);
+}
+
+
+/* =========================================================
+   SERVICE ICONS
+========================================================= */
+
+#layanan .w-12 {
+    transition:
+        transform 0.3s ease,
+        border-radius 0.3s ease;
+}
+
+#layanan .grid > div:hover .w-12 {
+    transform: scale(1.08) rotate(-4deg);
+
+    border-radius: 14px;
+}
+
+
+/* =========================================================
+   CONTACT SECTION
+========================================================= */
+
+#kontak {
+    position: relative;
+
+    background:
+        linear-gradient(
+            135deg,
+            #172554 0%,
+            #1e3a8a 45%,
+            #0369a1 100%
+        );
+}
+
+
+/* Glow */
+
+#kontak::before {
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    right: -150px;
+    top: -200px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(34, 211, 238, 0.25),
+            transparent 70%
+        );
+
+    filter: blur(20px);
+}
+
+
+/* =========================================================
+   CONTACT FORM
+========================================================= */
+
+#kontak form {
+    background: rgba(255, 255, 255, 0.10);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.20);
+
+    box-shadow:
+        0 25px 60px rgba(15, 23, 42, 0.25);
+}
+
+
+/* Inputs */
+
+#kontak input,
+#kontak textarea {
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+#kontak input:focus,
+#kontak textarea:focus {
+    border-color: rgba(255, 255, 255, 0.8);
+
+    box-shadow:
+        0 0 0 4px rgba(255, 255, 255, 0.10);
+
+    transform: translateY(-1px);
+}
+
+
+/* Submit button */
+
+#kontak button {
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+#kontak button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 30px rgba(15, 23, 42, 0.20);
+}
+
+#kontak button::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(37, 99, 235, 0.10),
+        transparent
+    );
+
+    transition: left 0.5s ease;
+}
+
+#kontak button:hover::before {
+    left: 100%;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    background:
+        linear-gradient(
+            135deg,
+            #020617,
+            #0f172a
+        ) !important;
+}
+
+footer img {
+    transition:
+        transform 0.3s ease;
+}
+
+footer img:hover {
+    transform: scale(1.08);
+}
+
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.hero .absolute.bg-white {
+    animation: float 4s ease-in-out infinite;
+}
+
+.hero .absolute.bg-white:last-child {
+    animation-delay: 1.2s;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: auto;
+
+        padding-top: 120px;
+        padding-bottom: 100px;
+
+        background-position: center;
+    }
+
+    .hero::before {
+        background:
+            linear-gradient(
+                145deg,
+                rgba(15, 23, 42, 0.94),
+                rgba(30, 64, 175, 0.82)
+            );
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+
+        line-height: 1.15;
+    }
+
+    .hero img {
+        height: 360px !important;
+    }
+
+    .hero .absolute.bg-white {
+        transform: scale(0.88);
+    }
+
+    #kontak form {
+        padding: 1.25rem;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
     html {
         scroll-behavior: auto;
     }
 
-    *, *::before, *::after {
-        transition: none !important;
+    *,
+    *::before,
+    *::after {
         animation: none !important;
+        transition: none !important;
     }
-}
-
-.hero {
-    background-image: url('Picture/BG-Heroes.jpeg');
-    background-size: cover;
-    background-position: top center;
-    background-repeat: no-repeat;
-    width: 100%;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }

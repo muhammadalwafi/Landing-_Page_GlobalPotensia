@@ -7,7 +7,25 @@
     <title>FAQ - Global Potensia</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1d4ed8',
+                        secondary: '#facc15',
+                        dark: '#0f172a',
+                        light: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
     <style>
         /* Minimal accordion styles while keeping existing design */
         .faq-answer {
@@ -28,6 +46,7 @@
             font-weight: 700;
         }
     </style>
+    
 </head>
 
 <body class="font-sans text-slate-700 bg-slate-50 antialiased">
@@ -39,15 +58,16 @@
                 </div>
                 <div>
                     <h1 class="font-bold text-lg text-primary leading-tight">Global Potensia</h1>
+                    <p class="text-[10px] text-slate-500 font-semibold tracking-[0.25em]">RECRUITMENT AGENCY</p>
                 </div>
             </a>
 
             <nav class="hidden md:flex gap-7 items-center font-medium">
-                <a href="Landing_Page.html#beranda" class="text-slate-600 hover:text-primary transition-colors">Beranda</a>
-                <a href="Landing_Page.html#tentang" class="text-slate-600 hover:text-primary transition-colors">Tentang Kami</a>
-                <a href="Landing_Page.html#layanan" class="text-slate-600 hover:text-primary transition-colors">Keunggulan</a>
-                <a href="Landing_Page.html#faq" class="text-slate-600 hover:text-primary transition-colors">FAQ</a>
-                <a href="Landing_Page.html#kontak" class="bg-primary text-white px-5 py-2.5 rounded-full hover:bg-blue-800 transition-all shadow-md">Hubungi Kami</a>
+                <a href="Landing_Page.html#beranda" class="nav-link text-slate-600 hover:text-primary transition-colors">Beranda</a>
+                <a href="Landing_Page.html#tentang" class="nav-link text-slate-600 hover:text-primary transition-colors">Tentang Kami</a>
+                <a href="Landing_Page.html#layanan" class="nav-link text-slate-600 hover:text-primary transition-colors">Keunggulan</a>
+                <a href="Landing_Page.html#faq" class="nav-link text-slate-600 hover:text-primary transition-colors">FAQ</a>
+                <a href="Landing_Page.html#kontak" class="nav-link bg-primary text-white px-5 py-2.5 rounded-full hover:bg-blue-800 transition-all shadow-md hover:shadow-lg">Hubungi Kami</a>
             </nav>
 
             <div class="md:hidden text-2xl text-slate-700">&nbsp;</div>
